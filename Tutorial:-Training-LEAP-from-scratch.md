@@ -15,7 +15,7 @@ The main steps of the workflow are as follows:
 # The data
 In this example, we'll be starting from an aligned movie of our beautiful housecat, Tyson (named after Neil de Grasse, not Mike), captured as a depth map using a Microsoft Kinect (v2):
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/box.gif]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/box.gif]]
 
 _Color corresponds to distance from the camera. Not visible in infrared: a dastardly laser point that seems to constantly elude capture by our protagonist._
 
@@ -62,7 +62,7 @@ You can inspect the first frame in the dataset in MATLAB by displaying it with a
 ```matlab
 >> imagesc(box(:,:,:,1)), axis image, colorbar
 ```
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/box_frame1.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/box_frame1.png]]
 
 Another important note about data shape: MATLAB and Python differ in byte-ordering, which means that the shape of HDF5 datasets will be permuted in Python vs MATLAB. We can see this for our current dataset by opening it in Python:
 ```python
@@ -88,20 +88,20 @@ Although we could try to skip around the video and find examples that appear dif
 
 We provide a GUI for doing this in LEAP, accessible via the MATLAB command `cluster_sample`. After typing it in the console, you'll see a window that looks like this:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui.png]]
 
 ## Select data
 
 We're going to start by clicking **Add file...** and selecting the box.h5 file containing our video. If you have multiple videos you can add them all here individually or by adding a whole folder. After a few moments, the GUI will update to display a few statistics about how many frames are in the dataset.
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-select_data.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-select_data.png]]
 
 Note that all videos must share the same image shape!
 
 ## Load the data
 Having added our video, we can now begin by loading some sample frames from each video. We set the **Samples per video** field (top-right panel) to a number that will total less than ~10,000 to ensure we don't run out of memory. Click **Load samples** and wait until a confirmation message is displayed below.
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-loading.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-loading.png]]
 
 The GUI will try to load as many images as possible with an even stride so we get a uniform sampling across time, reducing the problem mentioned above regarding self-similarity in temporally adjacent images.
 
@@ -111,27 +111,27 @@ Images are quite large, even at 192 x 192 that's 36864 numbers to describe a sin
 
 Click **Compute PCA** and wait until a message is displayed to indicate it's finished processing. _Warning: This may take several minutes with large amounts of data!_
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-pca.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-pca.png]]
 
 After it's done, we can inspect some properties about our data to evaluate how many dimensions faithfully describe our images. Click **Plot variance explained** to first inspect how the data variance is spread out across the Principal Components:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-pca_explained.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-pca_explained.png]]
 
 This plot describes how many dimensions are needed to explain increasing amounts of total variance in the dataset. The goal is to make sure that the blue line captures a reasonably large amount of variance in the data, while keeping the dimensionality low.
 
 It's hard to see the individual components, so let's zoom into the first 100:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-pca_explained_zoom.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-pca_explained_zoom.png]]
 
 Now we see that nearly 90% of the variance is captured in the first 100 dimensions, with most of it being within the first 10. So let's stick with 100 and see how we do.
 
 Next, we can inspect "what" each PC is capturing by clicking **Plot eigenmodes**:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-pcs_coeffs.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-pcs_coeffs.png]]
 
 Each box here is a visualization of the weights that constitutes each PC. Similar colors mean those pixels are correlated. Zooming into the first row, we can see this a little more clearly:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-pcs_coeffs_zoom.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-pcs_coeffs_zoom.png]]
 
 Alright! Make sure the **Use these projections for clustering** box is checked before we go to the next step, otherwise the app will use the raw images for clustering.
 
@@ -141,11 +141,11 @@ Now that we have preprocessed our images into 100-dimensional vectors, we're rea
 
 The **Number of clusters to use** is an arbitrary choice and depends on the data. A good place to start is with 5 and see how well the data are separated. Start by clicking **Compute clusters** and waiting for the message to appear:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-clustering.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-clustering.png]]
 
 After it's done, the next thing we want to do is to **Plot cluster centroids** to get a sense for the average image in each group:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/cluster_sample_gui-clustering_centroids.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/cluster_sample_gui-clustering_centroids.png]]
 
 As we can see, the clusters do seem to capture a good variety of poses! If you think there is greater variability in your images that you want to separate out, try increasing the number of clusters and re-evaluating.
 
@@ -161,7 +161,7 @@ In addition to the images we use for labeling, we also need to specify a "skelet
 
 To get started, we first launch the GUI by typing `create_skeleton` in the MATLAB command window:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/create_skeleton-initial.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/create_skeleton-initial.png]]
 
 We need to provide an example image before we can start defining the skeleton. Load up the first frame from the labeled dataset we generated previously:
 
@@ -171,21 +171,21 @@ We need to provide an example image before we can start defining the skeleton. L
 
 On the left side of the GUI, click **Refresh** and you should see the variable containing the image we just loaded appear. Click **Import from workspace** to load it into the GUI:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/create_skeleton-select_img.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/create_skeleton-select_img.png]]
 
 The image will show up with the current skeleton overlaid:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/create_skeleton-loaded.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/create_skeleton-loaded.png]]
 
 The default skeleton is perhaps better suited to a hexapod, so we can just delete all of the body parts and fill out the table with the parts we'll be tracking on this data. Click **Select all** and then **Delete selected** to clear the table. Click **Add new** and edit the _name_ and _parent_ columns until all the parts and their connections are defined:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/create_skeleton-definition_table.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/create_skeleton-definition_table.png]]
 
 >**Reminder**: The connections defined by the _parent_ column are optional. They only serve to display the lines for ease of visualization.
 
 The last thing we want to define in our skeleton is the default position of each body part. These are the locations that the skeleton points will show up on any unlabeled image until they're initialized with network predictions. Specify these locations by clicking and dragging the points in the image:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/create_skeleton-default_locs.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/create_skeleton-default_locs.png]]
 
 Great! Now just click **Save skeleton to file...** and we're ready to do some labeling!
 
@@ -199,7 +199,7 @@ We'll be prompted to select the sampled dataset from earlier, as well as the ske
 
 Once loaded, the full GUI will appear:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-initial.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-initial.png]]
 
 There's a lot going on here! First, some basic controls:
 
@@ -208,35 +208,35 @@ There's a lot going on here! First, some basic controls:
 
 There are a few more utilities that this GUI provides for more advanced use, but for now let's just jump in and label some images! Move the points around until they are in their correct location:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-labeled_frame.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-labeled_frame.png]]
 
 After completing this frame, move to the next frame and you'll see that the status bar below should update with a green bar and several stats denoting how many images are labeled so far (only images where **ALL points** are labeled are counted). Each row of the status bar corresponds to a single part. The top bar fits the entire dataset, whereas the bottom one is a zoomed in version centered on the current image index.
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-status_bars.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-status_bars.png]]
 
 Our labels are automatically saved to a MAT file in the same folder as the labeling dataset every time we change frames, so don't worry about losing our work! Keep going until 10 or so frames are labeled.
 
 Now we're ready to do a round of fast training! Click **Fast train network** to bring up the parameters:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-fast_train.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-fast_train.png]]
 
 We'll leave all the parameters at their default for this dataset, but if your data differs, adjust these accordingly. The only thing we recommend changing is the **Rotation**, which you should set to 0 if your data are not egocentrically aligned!
 
 After clicking OK, you'll notice a whole lot of text begin to scroll up in the MATLAB Command Window:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-fast_train_text.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-fast_train_text.png]]
 
 This is the network training progress being reported as it chugs through the 15 epochs we specified. Everything is automated and the learned parameters and other data are saved into a folder created under `models/fast_train/` in the parent LEAP directory.
 
 It'll take about 5-20 minutes for LEAP to do its magic, so go grab a coffee while you wait. When you come back, you should see some text reporting the results of our fast training:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-fast_train_results.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-fast_train_results.png]]
 
 These are metrics based on the Euclidean distance error between the predicted and correct locations for all the images we've labeled so far. This gives us an overall idea of how well the network is doing so far so we can get an idea of whether we need to keep going.
 
 Switching back to the GUI, when we go to an unlabeled frame we see that the markers are now colored in yellow and are in different positions than the default ones we specified with our skeleton:
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/labeling-initialized.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/labeling-initialized.png]]
 
 It looks like the network did pretty well, but it misplaced the tip of the tail (it likely got thrown off by the image artifacts). Reposition that point just as we did before by clicking and dragging, and then mark the remaining points as correctly positioned by pressing the **F** key on your keyboard. All the points will turn green and you'll see the labeled counter increase.
 
@@ -269,7 +269,7 @@ We can quickly visualize these predictions by plotting them with our helper func
 >> imagesc(box(:,:,:,1)),axis image,hold on,plot_joints_single(preds.positions_pred(:,:,1),skeleton)
 ```
 
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/applying-single_frame.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/applying-single_frame.png]]
 
 
 Or you can use our built-in custom video player (scroll with Left/Right arrow keys):
@@ -281,7 +281,7 @@ You can also plot the trajectory of a single part by pulling out a single row:
 ```matlab
 >> figure,plot(squeeze(preds.positions_pred(3,1,:)),squeeze(preds.positions_pred(3,2,:)),'.-')
 ```
-[[https://github.com/talmo/leap/blob/master/examples/CatNect/tutorial/applying-traj.png]]
+[[https://github.com/talmo/leap/blob/master/docs/CatNect/tutorial/applying-traj.png]]
 
 
 If you prefer to use Python, check out the documentation in [`predict_box.py`](https://github.com/talmo/leap/blob/master/leap/predict_box.py):
